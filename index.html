@@ -941,9 +941,9 @@ body.is-locked{overflow:hidden}
 
 <!-- ============================================================
      유료 풀이 결제 시트 — 잠금 카드의 버튼을 누르면 열립니다.
-     [링크 넣는 곳] 카카오페이 송금 링크를 받으면 ① 스크립트의 KAKAOPAY_LINK 상수
-     ② 아래 a#pay-go 의 href 두 곳에 같은 주소를 넣어 주세요.
-     (미니앱에서는 파일에 적힌 링크만 열리기 때문에 href에도 꼭 넣어야 합니다.)
+     카카오페이 송금 링크는 ① 스크립트의 KAKAOPAY_LINK 상수
+     ② 아래 a#pay-go 의 href 두 곳에 같은 주소가 들어 있습니다.
+     (미니앱에서는 파일에 적힌 링크만 열리기 때문에 href에도 꼭 있어야 합니다.)
      ============================================================ -->
 <div class="pay" id="pay" hidden>
   <div class="pay__bg" data-pay-close></div>
@@ -964,8 +964,7 @@ body.is-locked{overflow:hidden}
       <div class="pay__step">
         <div class="pay__step-h"><b>1</b>카카오페이로 송금</div>
         <p>아래 버튼을 누르면 카카오페이 송금 화면이 열립니다. 금액 <b>1,000원</b>을 보내 주세요.</p>
-        <a class="btn btn--sm pay__go is-off" id="pay-go" href="" target="_blank" rel="noopener">💛 카카오페이로 1,000원 송금하기</a>
-        <p class="pay__note" id="pay-nolink">카카오페이 송금 링크 연결 준비 중 · 문의 dkdlvhs1102@naver.com</p>
+        <a class="btn btn--sm pay__go" id="pay-go" href="https://qr.kakaopay.com/Ej78kZ324" target="_blank" rel="noopener">💛 카카오페이로 1,000원 송금하기</a>
       </div>
 
       <div class="pay__step">
@@ -2033,9 +2032,8 @@ function storyInner(r){
 }
 
 /* ---------- 유료 풀이 · 카카오페이 ---------- */
-/* ▼ 카카오페이 송금 링크를 받으면 아래 따옴표 안에 붙여 넣어 주세요.
-   (결제 시트의 a#pay-go href 에도 같은 주소를 넣어야 미니앱에서 열립니다.) */
-var KAKAOPAY_LINK = '';
+/* ▼ 카카오페이 송금 링크 — 적용 완료 (링크를 바꾸면 결제 시트의 a#pay-go href 도 같이 바꿔야 미니앱에서 열립니다.) */
+var KAKAOPAY_LINK = 'https://qr.kakaopay.com/Ej78kZ324';
 var PAY_PRICE = '1,000';
 var UNLOCK_CODES = {          /* 잠금 해제 코드 → 열리는 상품 */
   'DALBIT2027': ['y27'],
