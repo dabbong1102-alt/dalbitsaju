@@ -1,0 +1,22 @@
+# 달빛사주 — robots.txt
+# 만세력으로 세운 사주 · 2027 신년운세 · 궁합 · 오늘의 운세 (무료)
+
+User-agent: *
+Allow: /
+
+# 구글 검색·뉴스 결과의 스니펫을 충분히 보여 줄 수 있게 합니다.
+# (max-snippet 은 페이지 meta robots 에도 적혀 있습니다)
+
+# 애드센스 심사·광고 품질 확인용 크롤러는 항상 허용합니다.
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+# 배포 도메인이 정해지면 아래 주석을 풀고 주소를 실제 값으로 바꿔 주세요.
+# (index.html 의 canonical / og:url 과 같은 도메인이어야 합니다.)
+# Sitemap: https://dalbitsaju.com/sitemap.xml
