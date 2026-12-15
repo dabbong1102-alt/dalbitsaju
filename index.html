@@ -2958,7 +2958,7 @@ function mount(){
   try{
     var n0 = new Date();
     var i0 = ((jdn(n0.getFullYear(), n0.getMonth()+1, n0.getDate()) + 49) % 60 + 60) % 60;
-    $('#hd-today').textContent = '오늘 ' + n0.getMonth()+1 + '월 ' + n0.getDate() + '일 · ' + STEMS[i0%10] + BRANCHES[i0%12] + '일';
+    $('#hd-today').textContent = '오늘 ' + (n0.getMonth() + 1) + '월 ' + n0.getDate() + '일 · ' + STEMS[i0%10] + BRANCHES[i0%12] + '일';
   } catch(e){}
   initDate('s', { y:1995, m:3, d:12, hour:-1 });
   initDate('m1', { y:1995, m:3, d:12, hour:-1 });
