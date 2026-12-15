@@ -199,6 +199,47 @@ body{
   background:var(--gold);transform:rotate(45deg);opacity:.85;
 }
 
+/* ---------- 큰 글씨 모드 (🔍 글씨 크게) ---------- */
+.hd__bigtext{
+  margin:14px auto 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:10px 17px;border-radius:99px;
+  border:1px solid var(--line-gold);background:var(--cell);
+  color:var(--gold-2);font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.02em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .2s ease,border-color .2s ease,transform .14s ease;
+}
+.hd__bigtext:active{transform:translateY(1px)}
+.hd__bigtext[aria-pressed="true"]{
+  background:linear-gradient(180deg,rgba(217,185,120,.22),rgba(217,185,120,.10));
+  border-color:var(--gold);
+}
+.hd__bigtext i{font-style:normal;font-size:1.02em;line-height:1}
+
+/* 본문·입력·버튼·표·모달이 함께 커지도록 rem 기준(16px → 19.8px, 약 1.24배)을 올린다 */
+html.big-text{font-size:19.8px}
+body.big-text{line-height:1.75}
+body.big-text p,body.big-text li,body.big-text dd,body.big-text dt{line-height:1.75}
+body.big-text .btn{min-height:56px;padding-top:17px;padding-bottom:17px}
+body.big-text .btn--sm{min-height:50px;padding-top:13px;padding-bottom:13px}
+body.big-text .inp{min-height:52px;padding-top:14px;padding-bottom:14px}
+body.big-text .tab{padding-top:13px;padding-bottom:13px}
+body.big-text .hd__bigtext{min-height:48px}
+body.big-text .tune p,body.big-text .ilgan p{line-height:1.85}
+body.big-text .lockcard__d,body.big-text .pay__terms,body.big-text .hintline{line-height:1.8}
+body.big-text .pil__h{font-size:clamp(24px,7vw,33px)}
+body.big-text .pil__ko{letter-spacing:.04em}
+body.big-text .ganji b{width:58px;height:64px}
+body.big-text .ilgan__han{font-size:50px}
+body.big-text .y27__yr{font-size:42px}
+body.big-text .pay__price{font-size:32px}
+body.big-text .doc__nav{flex-wrap:wrap}
+body.big-text .doc__chip{min-height:42px}
+body.big-text .doc__body li,body.big-text .doc__body p{line-height:1.8}
+@media (max-width:380px){
+  body.big-text .hd h1{letter-spacing:.08em}
+  body.big-text .tabs{gap:3px;padding:4px}
+}
+
 /* ---------- 광고 자리 ---------- */
 .ad{
   border:1px dashed var(--line-gold);border-radius:var(--r-md);
@@ -757,6 +798,7 @@ body.is-locked{overflow:hidden}
     <h1>달빛사주<span class="han">月</span></h1>
     <p>만세력으로 세운 여덟 글자 · 2027 정미년</p>
     <p class="hd__today" id="hd-today" style="margin-top:6px;font-size:.68rem;letter-spacing:.08em;opacity:.8"></p>
+    <button type="button" class="hd__bigtext" id="bigtext" aria-pressed="false" aria-label="글씨 크게 보기"><i aria-hidden="true">🔍</i><span id="bigtext-t">글씨 크게</span></button>
     <div class="orn" aria-hidden="true"><i></i></div>
   </header>
 
@@ -2775,6 +2817,34 @@ function initDocs(){
   window.addEventListener('hashchange', fromHash);
 }
 
+/* ---------- 큰 글씨 모드 (🔍 글씨 크게) ---------- */
+var BIGTEXT_KEY = 'dalbit.bigtext';
+function bigTextApply(on){
+  on = !!on;
+  document.body.classList.toggle('big-text', on);
+  document.documentElement.classList.toggle('big-text', on);
+  var b = $('#bigtext');
+  if (b){
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? '보통 글씨로 보기' : '글씨 크게 보기');
+  }
+  var t = $('#bigtext-t');
+  if (t) t.textContent = on ? '보통 글씨' : '글씨 크게';
+}
+function initBigText(){
+  var on = false;
+  try { on = localStorage.getItem(BIGTEXT_KEY) === '1'; } catch(e){}
+  bigTextApply(on);
+  var b = $('#bigtext');
+  if (!b) return;
+  b.addEventListener('click', function(){
+    var next = !document.body.classList.contains('big-text');
+    bigTextApply(next);
+    try { localStorage.setItem(BIGTEXT_KEY, next ? '1' : '0'); } catch(e){}
+    toast(next ? '글씨를 크게 보여 드립니다' : '보통 글씨로 돌아왔습니다');
+  });
+}
+
 function initTabs(){
   $$('.tab').forEach(function(b){
     b.addEventListener('click', function(){
@@ -2878,6 +2948,7 @@ function mount(){
   initTabs();
   initDocs();
   initPay();
+  initBigText();
   try{
     var n0 = new Date();
     var i0 = ((jdn(n0.getFullYear(), n0.getMonth()+1, n0.getDate()) + 49) % 60 + 60) % 60;
