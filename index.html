@@ -2015,7 +2015,7 @@ function luckyCards(r){
   var idx = r.missing.length ? r.missing[0] : r.weakest;
   var k = elKeyOf(idx), m = EL_META[k];
   return '<div class="card card--tight">'
-    + '<div class="sec__h">오늘의 행운 포인트 <small>' + m.han + ' ' + m.ko + ' 보충</small></div>'
+    + '<div class="sec__h">행운 포인트 <small>' + m.han + ' ' + m.ko + ' 보충</small></div>'
     + '<div class="lucky">'
     + '<div class="lk"><div class="lk__k">행운 컬러</div><div class="lk__v"><span class="swatch" style="background:' + m.hex + '"></span>' + m.colorName + '</div><div class="lk__s">' + m.item + '</div></div>'
     + '<div class="lk"><div class="lk__k">행운 숫자</div><div class="lk__v">' + m.nums + '</div><div class="lk__s">' + m.taste + '</div></div>'
@@ -2269,8 +2269,9 @@ function initPay(){
     var root = $('#pay');
     if (!root || root.hidden) return;
     if (e.key === 'Escape' || e.key === 'Esc'){
+      if (e._docClosed) return;   /* 먼저 열린 약관 시트가 이 Esc로 닫혔다 */
       var d = $('#doc');
-      if (d && !d.hidden) return;   /* 약관 시트가 위에 열려 있으면 그 핸들러가 먼저 닫는다 */
+      if (d && !d.hidden) return;
       payClose();
     }
   });
@@ -2300,7 +2301,9 @@ function renderSaju(r){
     + '</div>'
     + '<p class="hintline" style="margin-top:12px">'
     + (r.missing.length
-        ? '<b>' + r.missing.map(function(i){ return EL_META[elKeyOf(i)].han + '(' + EL_META[elKeyOf(i)].ko + ')'; }).join('·') + '</b> 기운이 사주에 없습니다. ' + OHANG_TEXT[elKeyOf(r.missing[0])].few
+        ? '<b>' + r.missing.map(function(i){ return EL_META[elKeyOf(i)].han + '(' + EL_META[elKeyOf(i)].ko + ')'; }).join('·') + '</b> 기운이 사주에 없습니다. '
+          + (r.missing.length > 1 ? '그중 <b>' + EL_META[elKeyOf(r.missing[0])].han + '(' + EL_META[elKeyOf(r.missing[0])].ko + ')</b> 기운부터 보면, ' : '')
+          + OHANG_TEXT[elKeyOf(r.missing[0])].few
         : '<b>' + EL_META[elKeyOf(r.dominant)].han + '(' + EL_META[elKeyOf(r.dominant)].ko + ')</b>이 가장 강합니다. ' + OHANG_TEXT[elKeyOf(r.dominant)].many)
     + '</p></div>';
 
@@ -2526,7 +2529,7 @@ function runToday(){
     + idxRow('금전', money) + idxRow('애정', love) + idxRow('건강', health)
     + '</div></div>';
 
-  var lk = luckyCards(r).replace('오늘의 행운 포인트', '오늘의 행운');
+  var lk = luckyCards(r).replace('행운 포인트', '오늘의 행운');
 
   var copy = '<div class="card card--tight" style="text-align:center">'
     + '<div class="sec__h" style="justify-content:center">한 줄 공유</div>'
@@ -2820,7 +2823,11 @@ function initDocs(){
   document.addEventListener('keydown', function(e){
     var root = $('#doc');
     if (!root || root.hidden) return;
-    if (e.key === 'Escape' || e.key === 'Esc'){ docClose(); return; }
+    if (e.key === 'Escape' || e.key === 'Esc'){
+      e._docClosed = true;   /* 결제 시트의 Esc 처리까지 같이 닫히지 않도록 표시 */
+      docClose();
+      return;
+    }
     if (e.key !== 'Tab') return;
     var f = $$('#doc button, #doc a[href], #doc [tabindex="0"]');
     if (!f.length) return;
