@@ -2660,14 +2660,19 @@ function drawStory(r){
   x.strokeStyle = 'rgba(217,185,120,.30)'; x.lineWidth = 1;
   x.beginPath(); x.moveTo(180, 900); x.lineTo(W - 180, 900); x.stroke();
 
-  /* 한 줄 */
+  /* 한 줄 — 한 단어만 다음 줄로 떨어지지 않도록 한 줄에 들어갈 때까지 글자를 줄인다 */
   x.fillStyle = '#f1dda9';
-  x.font = '600 52px "Hahmlet", serif';
-  var lines = wrapLines(x, y27.line, W - 300);
-  lines.forEach(function(t, n){ x.fillText(t, W / 2, 1000 + n * 74); });
+  var fs = 52, lines, lineH = 74;
+  for (fs = 52; fs >= 34; fs -= 6){
+    x.font = '600 ' + fs + 'px "Hahmlet", serif';
+    lines = wrapLines(x, y27.line, W - 240);
+    lineH = Math.round(fs * 1.42);
+    if (lines.length <= 1) break;
+  }
+  lines.forEach(function(t, n){ x.fillText(t, W / 2, 1000 + n * lineH); });
 
   /* 지수 */
-  var y0 = 1000 + lines.length * 74 + 70;
+  var y0 = 1000 + lines.length * lineH + 70;
   x.fillStyle = '#d2cbbd';
   x.font = '500 34px "Pretendard", sans-serif';
   x.fillText('2027 총운 ' + sc.total + ' · 재물 ' + sc.money + ' · 연애 ' + sc.love + ' · 일 ' + sc.work, W / 2, y0);
