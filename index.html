@@ -16,12 +16,13 @@
      2) 문의 이메일: dkdlvhs1102@naver.com 적용 완료.
         → 푸터 문의 안내, 이용약관 제12조, 개인정보처리방침 11항에 있습니다.
      3) 카카오톡 오픈채팅: https://open.kakao.com/o/sh1m3A1i
-        → 결제 시트 2단계 버튼(a#pay-chat), 문의 안내 시트에 연결했습니다.
+        → 복채 카드의 보조 링크(a.tip__chat), 문의 안내 시트에 연결했습니다.
           주소를 바꾸면 이 두 곳을 함께 고쳐 주세요.
-     4) 전용 열람 링크 (입금 확인 후 오픈채팅으로 보냅니다):
-        https://dabbong1102-alt.github.io/dalbitsaju/?unlock=y27   (2027 신년운세)
-        https://dabbong1102-alt.github.io/dalbitsaju/?unlock=match (상세 궁합)
-        https://dabbong1102-alt.github.io/dalbitsaju/?unlock=all   (두 풀이 함께)
+     4) 복채(후원) — 모든 풀이는 무료이고, 잠금·결제·전용 열람 링크는 없습니다.
+        화면 아래 복채 카드의 버튼으로만 자발적 후원을 받습니다.
+        · 카카오페이 송금: https://qr.kakaopay.com/Ej78kZ324  (aside.tip 안 a.tip__go)
+        · 미니앱에서는 파일에 적힌 링크만 열리므로, 버튼 주소는 반드시 이 HTML에
+          <a href>로 적어 두고 스크립트로 만들지 않습니다.
      ============================================================ -->
 <link rel="canonical" href="https://dabbong1102-alt.github.io/dalbitsaju/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -233,14 +234,14 @@ body.big-text .tab{padding-top:13px;padding-bottom:13px;word-break:keep-all;line
 body.big-text .tab em{letter-spacing:.06em}
 body.big-text .hd__bigtext{min-height:48px}
 body.big-text .tune p,body.big-text .ilgan p{line-height:1.85}
-body.big-text .lockcard__d,body.big-text .pay__terms,body.big-text .hintline{line-height:1.8}
+body.big-text .tip__d,body.big-text .tip__n,body.big-text .hintline{line-height:1.85}
 body.big-text .pil__h{font-size:clamp(24px,7vw,33px)}
 body.big-text .pil__ko{letter-spacing:.04em}
 body.big-text .ganji b{width:58px;height:64px}
 body.big-text .ilgan__han{font-size:50px}
 body.big-text .y27__yr{font-size:42px}
-body.big-text .pay__price{font-size:32px}
-body.big-text .pay__chat{font-size:.8rem;padding:14px 11px;line-height:1.5}
+body.big-text .tip__ico{font-size:1.7rem}
+body.big-text .tip__chat{font-size:.78rem}
 body.big-text .doc__nav{flex-wrap:wrap}
 body.big-text .doc__chip{min-height:42px}
 body.big-text .doc__body li,body.big-text .doc__body p{line-height:1.8}
@@ -686,96 +687,39 @@ body.is-locked{overflow:hidden}
 .doc__sec .ft__lnk{padding:0 1px;font-size:inherit;color:var(--gold);text-decoration-color:var(--line-gold)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- 유료 잠금 · 잠금 카드 ---------- */
-.paywall{position:relative}
-.paywall__teaser .tune{border-top:0;padding-top:0}
-.clamp2{
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  -webkit-mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.25) 100%);
-  mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.25) 100%);
-}
-.paywall__veil{
-  position:relative;margin-top:12px;max-height:248px;overflow:hidden;
-  filter:blur(5px) saturate(.92);opacity:.52;pointer-events:none;
-  -webkit-user-select:none;user-select:none;
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,#000 24%,#000 74%,transparent 100%);
-  mask-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,#000 24%,#000 74%,transparent 100%);
-}
-.paywall__veil .card{background:var(--cell)}
-.paywall__card{position:relative;z-index:2;margin-top:-26px}
-.lockcard{
+/* ---------- 복채(후원) 카드 ---------- */
+.tip{
+  margin:28px 0 0;padding:24px 18px 20px;text-align:center;
   border:1px solid var(--line-gold);border-radius:var(--r-lg);
-  background:linear-gradient(180deg,rgba(217,185,120,.13),rgba(217,185,120,.03)),var(--card-solid);
-  padding:18px 17px 16px;text-align:center;
-  box-shadow:0 22px 44px -28px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04);
+  background:linear-gradient(180deg,rgba(217,185,120,.11),rgba(217,185,120,.02)),var(--card-solid);
+  box-shadow:0 22px 44px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04);
 }
-.lockcard__ico{font-size:1.06rem;line-height:1;display:block;margin-bottom:7px}
-.lockcard__k{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.9}
-.lockcard__t{font-family:var(--serif);font-size:1rem;color:var(--ink);margin-top:5px;line-height:1.5}
-.lockcard__d{font-size:.75rem;color:var(--muted);line-height:1.65;margin:8px 0 13px}
-.lockcard .btn{width:100%}
-.lockcard__n{font-size:.65rem;color:var(--muted);line-height:1.6;margin:10px 0 0}
-.lockcard__n .ft__lnk{font-size:inherit;padding:0 1px;vertical-align:baseline}
-
-/* ---------- 결제 시트 ---------- */
-.pay{position:fixed;inset:0;z-index:210;display:flex;align-items:flex-end;justify-content:center}
-.pay[hidden]{display:none}
-.pay__bg{position:absolute;inset:0;background:rgba(4,4,9,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-@media (prefers-color-scheme: light){ .pay__bg{background:rgba(60,50,34,.45)} }
-.pay__panel{
-  position:relative;display:flex;flex-direction:column;width:100%;max-width:560px;
-  max-height:90vh;max-height:90dvh;
-  background:var(--card-solid);border:1px solid var(--line-gold);border-bottom:0;
-  border-radius:24px 24px 0 0;
-  box-shadow:0 -24px 60px -24px rgba(0,0,0,.85);
-  animation:docUp .28s cubic-bezier(.22,.8,.34,1) both;
+.tip__ico{font-size:1.55rem;line-height:1;display:block;margin-bottom:11px}
+.tip__h{
+  margin:0;font-family:var(--serif);font-weight:600;font-size:1.08rem;color:var(--ink);
+  line-height:1.55;letter-spacing:.01em;word-break:keep-all;text-wrap:balance;
 }
-.pay__panel:focus{outline:none}
+.tip__k{
+  display:inline-block;margin-top:10px;padding:5px 13px;border-radius:999px;
+  border:1px solid var(--line-gold);background:var(--cell);
+  font-size:.72rem;font-weight:700;letter-spacing:.05em;color:var(--gold);
+}
+.tip__d{margin:13px 0 17px;font-size:.8rem;color:var(--ink-2);line-height:1.8;word-break:keep-all}
+.tip__go{
+  display:block;text-align:center;text-decoration:none;
+  word-break:keep-all;text-wrap:balance;line-height:1.45;
+}
+.tip__n{margin:12px 0 0;font-size:.68rem;color:var(--muted);line-height:1.7;word-break:keep-all}
+.tip__chat{
+  display:inline-block;margin-top:15px;padding:2px 1px;
+  font-size:.72rem;color:var(--muted);text-decoration:none;word-break:keep-all;
+  border-bottom:1px solid var(--line-gold);
+}
+.tip__chat:active{color:var(--gold)}
 @media (min-width:680px){
-  .pay{align-items:center}
-  .pay__panel{border-radius:24px;border-bottom:1px solid var(--line-gold);max-height:86vh;max-height:86dvh}
+  .tip{padding:26px 24px 22px}
+  .tip__d{font-size:.82rem}
 }
-.pay__body{
-  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-  padding:16px 18px calc(26px + env(safe-area-inset-bottom));
-}
-.pay__item{
-  border:1px solid var(--line-gold);border-radius:var(--r-md);
-  background:linear-gradient(180deg,rgba(217,185,120,.10),rgba(217,185,120,.02));
-  padding:14px 16px;text-align:center;
-}
-.pay__k{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.9}
-.pay__name{font-family:var(--serif);font-size:1rem;color:var(--ink);margin-top:5px;line-height:1.5}
-.pay__price{font-family:var(--lat);font-size:27px;color:var(--gold);margin-top:5px;letter-spacing:.02em;line-height:1.1}
-.pay__price span{font-family:var(--sans);font-size:.76rem;color:var(--ink-2);margin-left:3px}
-.pay__step{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.pay__step-h{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:.95rem;color:var(--ink);margin-bottom:8px}
-.pay__step-h b{
-  flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;
-  border:1px solid var(--line-gold);color:var(--gold);font-family:var(--lat);font-weight:400;font-size:.7rem;
-}
-.pay__step p{margin:0 0 11px;font-size:.8rem;color:var(--ink-2);line-height:1.72}
-.pay__step p b{color:var(--gold-2)}
-.pay__go{display:block;text-align:center;text-decoration:none}
-.pay__go.is-off{
-  background:var(--cell);color:var(--muted);border:1px dashed var(--line-gold);
-  box-shadow:none;font-weight:600;cursor:default;
-}
-.pay__note{font-size:.7rem;color:var(--muted);margin:9px 0 0 !important;text-align:center;line-height:1.6}
-.pay__note[hidden]{display:none}
-.pay__terms{font-size:.68rem;color:var(--muted);line-height:1.65;margin:16px 0 0;text-align:center}
-.pay__terms .ft__lnk{font-size:inherit;padding:0 1px}
-/* 카카오톡 오픈채팅 — 입금 알림·전용 열람 링크 받기·문의 */
-.pay__chat{
-  display:block;box-sizing:border-box;width:100%;margin:0 0 12px;padding:12px 12px;
-  font-family:var(--sans);font-size:.82rem;font-weight:600;line-height:1.45;letter-spacing:.01em;
-  color:var(--gold-2);text-align:center;text-decoration:none;
-  word-break:keep-all;text-wrap:balance;
-  border:1px solid var(--line-gold);border-radius:12px;
-  background:linear-gradient(180deg,rgba(217,185,120,.12),rgba(217,185,120,.03));
-  -webkit-tap-highlight-color:transparent;transition:filter .2s ease;
-}
-.pay__chat:active{filter:brightness(.96)}
 
 /* ---------- 입력 ---------- */
 .inp{
@@ -976,6 +920,25 @@ body.is-locked{overflow:hidden}
     </section>
   </main>
 
+  <!-- ============================================================
+       복채(후원) 카드 — 모든 풀이 아래 공통으로 놓입니다.
+       · 모든 풀이는 무료이고, 잠금도 결제 시트도 없습니다.
+       · 이 카드의 두 링크만 실제 주소입니다.
+         ① 카카오페이 송금  https://qr.kakaopay.com/Ej78kZ324
+         ② 문의·오픈채팅     https://open.kakao.com/o/sh1m3A1i
+       · 미니앱에서는 파일에 <a href>로 적힌 링크만 열리기 때문에,
+         이 카드를 스크립트로 그리거나 옴기지 않고 HTML에 그대로 둡니다.
+       ============================================================ -->
+  <aside class="tip" aria-labelledby="tip-h">
+    <span class="tip__ico" aria-hidden="true">🧧</span>
+    <h2 class="tip__h" id="tip-h">풀이가 마음에 드셨나요?</h2>
+    <span class="tip__k">자율 복채 1,000원</span>
+    <p class="tip__d">달빛사주는 어르신도 편하게 보실 수 있도록<br>모든 풀이를 무료로 열어 두었습니다.<br>기분 좋게 보셨다면 작은 복채로 응원해 주세요.</p>
+    <a class="btn btn--sm tip__go" href="https://qr.kakaopay.com/Ej78kZ324" target="_blank" rel="noopener noreferrer">💛 카카오페이로 복채 1,000원 보내기</a>
+    <p class="tip__n">복채를 보내지 않으셔도 모든 풀이는 그대로 무료입니다.</p>
+    <a class="tip__chat" href="https://open.kakao.com/o/sh1m3A1i" target="_blank" rel="noopener noreferrer">💬 문의 · 오픈채팅</a>
+  </aside>
+
   <footer class="ft">
     <div class="rule"></div>
     <p class="ft__desc"><b>달빛사주</b>는 만세력(음양력·24절기)을 기준으로 여덟 글자를 세웁니다.<br>
@@ -999,47 +962,6 @@ body.is-locked{overflow:hidden}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- ============================================================
-     유료 풀이 결제 시트 — 잠금 카드의 버튼을 누르면 열립니다.
-     카카오페이 송금 링크는 ① 스크립트의 KAKAOPAY_LINK 상수
-     ② 아래 a#pay-go 의 href 두 곳에 같은 주소가 들어 있습니다.
-     (미니앱에서는 파일에 적힌 링크만 열리기 때문에 href에도 꼭 있어야 합니다.)
-     카카오톡 오픈채팅 링크는 a#pay-chat(2단계 버튼)에 있습니다.
-     잠금 해제 코드 입력칸은 없앴습니다. 입금을 확인한 뒤 오픈채팅으로
-     ?unlock=y27 / ?unlock=match / ?unlock=all 전용 열람 링크를 보내면 바로 열립니다.
-     ============================================================ -->
-<div class="pay" id="pay" hidden>
-  <div class="pay__bg" data-pay-close></div>
-  <div class="pay__panel" id="pay-panel" role="dialog" aria-modal="true" aria-labelledby="pay-title" tabindex="-1">
-    <div class="doc__hd">
-      <h2 id="pay-title">유료 풀이 열기</h2>
-      <button type="button" class="doc__x" data-pay-close aria-label="닫기">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <div class="pay__body">
-      <div class="pay__item">
-        <div class="pay__k">유료 풀이</div>
-        <div class="pay__name" id="pay-name">2027 정미년 상세 신년운세</div>
-        <div class="pay__price">1,000<span>원</span></div>
-      </div>
-
-      <div class="pay__step">
-        <div class="pay__step-h"><b>1</b>카카오페이로 송금</div>
-        <p>아래 버튼을 누르면 카카오페이 송금 화면이 열립니다. 금액 <b>1,000원</b>을 보내 주세요.</p>
-        <a class="btn btn--sm pay__go" id="pay-go" href="https://qr.kakaopay.com/Ej78kZ324" target="_blank" rel="noopener">💛 카카오페이로 1,000원 송금하기</a>
-      </div>
-
-      <div class="pay__step">
-        <div class="pay__step-h"><b>2</b>입금 후 오픈채팅으로 링크 받기</div>
-        <p>입금하신 뒤 <b>입금자명</b>을 오픈채팅으로 보내 주시면, 바로 열람할 수 있는 <b>전용 링크</b>를 보내 드립니다.</p>
-        <a class="pay__chat" id="pay-chat" href="https://open.kakao.com/o/sh1m3A1i" target="_blank" rel="noopener noreferrer">💬 입금 후 카카오톡 오픈채팅으로 링크 받기</a>
-      </div>
-
-      <p class="pay__terms">열람한 뒤에는 디지털 콘텐츠의 성질상 환불이 제한됩니다. 전용 링크를 받지 못했거나 열리지 않을 때는 전액 환불해 드립니다. 자세한 내용은 <button type="button" class="ft__lnk" data-doc="terms">이용약관</button>을 확인해 주세요.</p>
-    </div>
-  </div>
-</div>
 
 <!-- ============================================================
      약관·안내 시트 — 푸터의 버튼을 누르면 열립니다.
@@ -1065,7 +987,7 @@ body.is-locked{overflow:hidden}
 
       <!-- ---------- 1. 서비스 소개 ---------- -->
       <section class="doc__sec is-on" data-doc-sec="about">
-        <p class="doc__lead"><b>달빛사주</b>는 생년월일시로 사주팔자 여덟 글자를 세우고, 그 위에 2027 정미년 신년운세와 두 사람의 궁합, 오늘의 운세를 얹어 보여 주는 사주 서비스입니다. 원국·오행·일간 성격·오늘의 운세·궁합 점수는 무료이고, 가입도, 앱 설치도 필요하지 않습니다. 상세 풀이 두 가지(2027 상세 신년운세·상세 궁합 리포트)는 각 1,000원에 잠금을 열어 볼 수 있습니다.</p>
+        <p class="doc__lead"><b>달빛사주</b>는 생년월일시로 사주팔자 여덟 글자를 세우고, 그 위에 2027 정미년 신년운세와 두 사람의 궁합, 오늘의 운세를 얹어 보여 주는 사주 서비스입니다. 원국·오행·일간 성격·2027 신년운세·상세 궁합 리포트·오늘의 운세까지 <b>모두 무료</b>이고, 가입도, 앱 설치도 필요하지 않습니다. 풀이 값이나 이용권을 받지 않으며, 마음이 있으신 분은 화면 아래 복채 버튼으로 후원하실 수 있습니다.</p>
 
         <h4>세 가지 화면</h4>
         <ul>
@@ -1082,7 +1004,7 @@ body.is-locked{overflow:hidden}
           <li><b>입력한 값이 서버로 가지 않습니다.</b> 생년월일시는 이용자의 브라우저 안에서만 계산되고 서버로 전송되지 않습니다.</li>
           <li><b>결과가 매번 같습니다.</b> 같은 생년월일시라면 언제 열어도 같은 여덟 글자와 같은 지수가 나옵니다.</li>
           <li><b>적힌 근거가 있습니다.</b> 점수를 어떻게 냈는지 만세력·운세 안내에 밝혀 두었습니다.</li>
-          <li><b>유료 상세 풀이로 운영합니다.</b> 서비스는 유료 상세 풀이(2027 상세 신년운세·상세 궁합 리포트, 각 1,000원) 결제로 유지됩니다. 화면에는 광고를 넣지 않고 있으며, 무료 기능은 결제 없이 그대로 쓸 수 있습니다.</li>
+          <li><b>복채로 운영합니다.</b> 서비스는 풀이 값이나 이용권을 받지 않고, 화면 아래의 자율 복채(후원)로 이어 갑니다. 복채를 보내지 않으셔도 모든 풀이를 그대로 보실 수 있고, 화면에는 광고를 넣지 않고 있습니다.</li>
         </ul>
 
         <h4>만든 사람</h4>
@@ -1147,18 +1069,17 @@ body.is-locked{overflow:hidden}
         <h4>제3조 (약관의 효력과 변경)</h4>
         <p>이 약관은 서비스 화면에 게시함으로써 효력이 생깁니다. 서비스는 필요한 경우 약관을 바꿀 수 있고, 바꾼 약관은 게시한 날부터 적용됩니다. 이용자에게 불리한 변경은 시행 7일 전부터 미리 알립니다.</p>
 
-        <h4>제4조 (서비스의 내용)</h4>
-        <p>서비스는 다음 기능을 무료로 제공합니다. ① 생년월일시로 계산한 사주팔자 원국과 오행 분석 ② 일간 성격 풀이 ③ 2027년 신년운세의 총운·재물·연애·직장 지수와 총운의 첫 부분 ④ 두 사람의 궁합 점수와 한 줄 요약 ⑤ 오늘의 운세 전체 ⑥ 결과를 이미지나 글로 저장·공유하는 기능</p>
-        <p>다음 상세 풀이는 <b>유료 콘텐츠</b>로 제공합니다. ① <b>2027 정미년 상세 신년운세</b>(총운·재물운·연애운·직장/학업운 전체 풀이) ② <b>둘이 보는 상세 궁합 리포트</b>(케미 포인트 3가지와 조심할 점). 각각 <b>1,000원</b>이며, 무료 기능은 결제 없이 그대로 이용할 수 있습니다.</p>
+        <h4>제4조 (서비스의 내용과 이용료)</h4>
+        <p>서비스는 다음 기능을 <b>모두 무료로</b> 제공합니다. ① 생년월일시로 계산한 사주팔자 원국과 오행 분석 ② 일간 성격 풀이 ③ 2027년 신년운세의 총운·재물운·연애운·직장/학업운 전체 풀이 ④ 두 사람의 궁합 점수와 케미 포인트·조심할 점을 담은 상세 리포트 ⑤ 오늘의 운세 전체 ⑥ 결과를 이미지나 글로 저장·공유하는 기능</p>
+        <p>서비스는 풀이를 유료로 판매하지 않습니다. 결제나 잠금 해제 없이 모든 풀이를 보실 수 있고, 회원가입도 필요하지 않습니다.</p>
 
-        <h4>제4조의2 (유료 콘텐츠의 결제와 이용)</h4>
+        <h4>제4조의2 (복채)</h4>
         <ol>
-          <li>유료 콘텐츠의 값은 화면에 표시한 금액(<b>1,000원</b>)이며 부가세를 포함한 금액입니다.</li>
-          <li>결제는 <b>카카오페이 송금</b>으로 받습니다. 화면의 송금 버튼으로 해당 금액을 보내 주시면, 입금을 확인한 뒤 <b>오픈채팅으로 전용 열람 링크</b>를 보내 드립니다.</li>
-          <li>전용 열람 링크로 접속하면 해당 풀이가 바로 열리고, 열람 상태는 이용자의 브라우저(localStorage)에 저장되어 다시 접속해도 유지됩니다.</li>
-          <li>전용 열람 링크는 신년운세용·궁합용으로 따로 보내 드리며, 두 풀이를 함께 여는 링크도 있습니다. 링크는 다른 사람에게 넘기거나 되팔아서는 안 됩니다.</li>
-          <li>유료 콘텐츠는 <b>디지털 콘텐츠</b>입니다. 잠금이 해제되어 내용을 열람한 뒤에는 콘텐츠의 성질상 청약철회와 환불이 제한됩니다. 다만 ① 송금했으나 전용 열람 링크를 받지 못한 경우 ② 링크가 작동하지 않아 열람하지 못한 경우 ③ 잠금을 해제하기 전에 환불을 요청한 경우에는 <b>전액 환불</b>해 드립니다. 환불과 문의는 <b>dkdlvhs1102@naver.com</b>으로 보내 주세요.</li>
-          <li>유료 콘텐츠의 풀이와 지수도 참고용이며, 제9조(면책)가 똑같이 적용됩니다.</li>
+          <li>서비스 화면 아래의 <b>복채 보내기</b> 버튼은 이용자가 자발적으로 마음을 보태는 <b>후원</b>입니다. 복채를 보내지 않아도 모든 풀이를 그대로 이용할 수 있습니다.</li>
+          <li>복채 금액은 화면에 적힌 대로(<b>1,000원</b>) 정해 두었으며, 서비스는 복채의 대가로 특정 콘텐츠나 혜택을 약속하지 않습니다.</li>
+          <li>복채는 <b>카카오페이 송금</b>으로 보내 주시면 됩니다. 송금의 처리와 기록은 카카오페이의 정책을 따릅니다.</li>
+          <li>복채는 후원의 성격상 원칙적으로 돌려 드리지 않습니다. 다만 ① 송금이 잘못되어 같은 복채가 두 번 보내진 경우 ② 서비스의 중대한 하자로 풀이를 보지 못한 경우에는 <b>dkdlvhs1102@naver.com</b>이나 오픈채팅으로 알려 주시면 확인한 뒤 돌려 드립니다.</li>
+          <li>복채 송금 기록은 카카오페이에 남으며, 서비스 운영자는 그 기록을 환불 확인 목적 밖으로 쓰지 않습니다.</li>
         </ol>
 
         <h4>제5조 (서비스의 변경과 중단)</h4>
@@ -1175,7 +1096,7 @@ body.is-locked{overflow:hidden}
         <p>서비스가 만든 글, 그림, 디자인, 공유 카드와 계산 방식에 대한 권리는 서비스 운영자에게 있습니다. 이용자는 개인적인 범위에서 결과를 저장하고 공유할 수 있습니다.</p>
 
         <h4>제8조 (광고와 제휴)</h4>
-        <p>서비스는 지금 화면에 광고를 게재하지 않으며, 운영을 유료 상세 풀이(각 1,000원) 결제로 이어 갑니다. 나중에 운영상 필요해 광고나 제휴 링크를 넣게 되면 그 자리에 <b>AD</b> 또는 <b>AD · 제휴</b>라고 표시해 광고임을 밝히고, 제휴 링크를 거쳐 산 상품의 가격과 조건은 판매처의 것을 따릅니다.</p>
+        <p>서비스는 지금 화면에 광고를 게재하지 않으며, 운영을 이용자가 자발적으로 보내는 복채로 이어 갑니다. 나중에 운영상 필요해 광고나 제휴 링크를 넣게 되면 그 자리에 <b>AD</b> 또는 <b>AD · 제휴</b>라고 표시해 광고임을 밝히고, 제휴 링크를 거쳐 산 상품의 가격과 조건은 판매처의 것을 따릅니다.</p>
 
         <h4>제9조 (면책)</h4>
         <ol>
@@ -1185,7 +1106,7 @@ body.is-locked{overflow:hidden}
         </ol>
 
         <h4>제10조 (손해배상)</h4>
-        <p>서비스는 무료 기능과 유료 콘텐츠로 운영되며, 서비스의 하자로 이용자에게 손해가 생기거나 유료 콘텐츠를 열지 못한 경우 서비스의 고의 또는 중대한 과실이 있는 때에 한해, 이미 받은 금액을 기준으로 책임을 집니다. 유료 콘텐츠의 환불은 제4조의2 제5항을 따릅니다.</p>
+        <p>서비스는 모든 풀이를 무료로 제공하며, 서비스의 하자로 이용자에게 손해가 생긴 경우 서비스의 고의 또는 중대한 과실이 있는 때에 한해 책임을 집니다. 복채의 반환은 제4조의2 제4항을 따릅니다.</p>
 
         <h4>제11조 (준거법과 관할)</h4>
         <p>이 약관은 대한민국 법에 따르며, 서비스와 이용자 사이의 분쟁은 민사소송법이 정한 관할 법원에 제기합니다.</p>
@@ -1207,21 +1128,20 @@ body.is-locked{overflow:hidden}
         <ul>
           <li><b>이용자가 입력하는 값</b> — 생년월일, 태어난 시간, 성별, 이름(선택). 이름은 결과 화면과 공유 카드에 표시하는 데만 쓰이며 서버에 저장하지 않습니다.</li>
           <li><b>브라우저 안의 임시 저장</b> — 화면을 다시 열 때 입력값을 그대로 두기 위해 <b>sessionStorage</b>에 임시로 담아 둘 수 있습니다. 이 값은 기기 안에만 있고 서버로 가지 않으며, 탭을 닫으면 지워집니다.</li>
-          <li><b>유료 풀이의 잠금 해제 상태</b> — 유료 풀이를 열었을 때 그 상태만 <b>localStorage</b>에 저장합니다. 저장되는 값은 '열림' 표시뿐이고, 생년월일시나 이름, 전용 열람 링크의 주소는 저장하지 않습니다. 브라우저 설정에서 언제든 지울 수 있으며, 지우면 보내 드린 전용 열람 링크로 다시 접속해 주세요.</li>
-          <li><b>전용 열람 링크</b> — 링크 뒤에 붙는 열람 표시(<b>?unlock=</b> y27·match·all)는 사람을 알아볼 수 없는 값이며, 화면을 받아 오는 주소의 일부라서 호스팅 사업자의 접속 기록에 남을 수 있습니다. 이 값으로는 누가 열람했는지 알 수 없습니다.</li>
+          <li><b>글씨 크게 보기 설정</b> — ‘🔍 글씨 크게’ 버튼으로 고른 글씨 크기만 <b>localStorage</b>에 저장합니다. 저장되는 값은 ‘크게/보통’ 표시뿐이고, 생년월일시나 이름, 입력한 글은 저장하지 않습니다. 이 값도 기기 안에만 있고 서버로 가지 않으며, 브라우저 설정에서 언제든 지울 수 있습니다.</li>
           <li><b>자동으로 만들어지는 정보</b> — 접속 기록, IP 주소, 브라우저 종류, 기기 정보, 접속 시각 등이 호스팅 사업자와 광고 사업자에 의해 자동으로 생성·보관될 수 있습니다. 서비스 운영자는 이 정보를 따로 모아 두지 않습니다.</li>
         </ul>
 
         <h4>3. 처리 목적</h4>
         <ul>
           <li>사주·궁합·오늘의 운세 계산 결과를 화면에 보여 주기 위해</li>
-          <li>유료 풀이의 잠금 해제 상태를 기억해 두기 위해</li>
+          <li>글씨 크게 보기 설정을 기억해 두기 위해</li>
           <li>화면이 정상으로 보이는지 확인하고 오류를 고치기 위해</li>
           <li>화면에 광고나 제휴 링크를 넣게 될 경우 그 노출을 집계하기 위해(광고 사업자가 수행)</li>
         </ul>
 
         <h4>4. 보유 기간과 파기</h4>
-        <p>서비스는 이용자의 생년월일시를 수집·보관하지 않으므로 파기할 대상이 없습니다. 브라우저에 남은 입력값은 탭을 닫으면 사라지고, 유료 풀이의 잠금 해제 표시는 브라우저 설정에서 직접 지울 수 있습니다. 호스팅·광고 사업자가 만든 접속 기록은 각 사업자의 방침에 따라 보관하고 파기합니다.</p>
+        <p>서비스는 이용자의 생년월일시를 수집·보관하지 않으므로 파기할 대상이 없습니다. 브라우저에 남은 입력값은 탭을 닫으면 사라지고, 글씨 크게 보기 설정은 브라우저 설정에서 직접 지울 수 있습니다. 호스팅·광고 사업자가 만든 접속 기록은 각 사업자의 방침에 따라 보관하고 파기합니다.</p>
 
         <h4>5. 쿠키와 광고 (Google AdSense)</h4>
         <p>지금은 화면에 광고를 넣지 않습니다. 나중에 Google AdSense 등 제3자 광고 사업자의 광고를 게재하게 되면 아래 내용이 적용되므로, 미리 알아 두셔야 할 내용을 적어 둡니다.</p>
@@ -1272,7 +1192,7 @@ body.is-locked{overflow:hidden}
         <div class="doc__box">
           <div class="doc__box-k">kakao</div>
           <div class="doc__box-v doc__box-v--ko"><a href="https://open.kakao.com/o/sh1m3A1i" target="_blank" rel="noopener noreferrer">달빛사주 카카오톡 오픈채팅</a></div>
-          <p class="doc__box-s">가장 빠른 문의 창구입니다. 결제·전용 열람 링크 문의도 여기서 바로 받습니다.</p>
+          <p class="doc__box-s">가장 빠른 문의 창구입니다. 복채·후원에 관한 문의도 여기서 바로 받습니다.</p>
         </div>
 
         <div class="doc__box">
@@ -1293,13 +1213,13 @@ body.is-locked{overflow:hidden}
         <ul>
           <li>사주·궁합·오늘의 운세 계산이 이상해 보일 때</li>
           <li>화면이 깨지거나 버튼이 눌리지 않을 때</li>
-          <li>유료 상세 풀이 결제와 전용 열람 링크에 관한 문의</li>
+          <li>복채 보내기와 후원에 관한 문의</li>
           <li>개인정보 처리에 관한 문의 (제목에 [개인정보])</li>
           <li>제휴·협업 제안</li>
         </ul>
 
         <h4>이런 문의는 받지 않습니다</h4>
-        <p>개별 사주 상담이나 유료 감정은 하지 않습니다. 서비스는 계산과 풀이를 화면으로 보여 주는 데까지입니다. 답변은 영업일 기준 1~2일 안에 드리며, 문의가 많으면 조금 늦어질 수 있습니다.</p>
+        <p>개별 사주 상담이나 따로 돈을 받는 감정은 하지 않습니다. 서비스는 계산과 풀이를 화면으로 보여 주는 데까지입니다. 답변은 영업일 기준 1~2일 안에 드리며, 문의가 많으면 조금 늦어질 수 있습니다.</p>
         <p class="doc__eff">최종 수정 2026년 12월 15일</p>
       </section>
 
@@ -2110,173 +2030,27 @@ function storyInner(r){
     + '<div class="st__bot"><span class="st__brand">달빛사주</span><span>MANSEYEOK · 2027</span></div>';
 }
 
-/* ---------- 유료 풀이 · 카카오페이 ---------- */
-/* ▼ 카카오페이 송금 링크 — 적용 완료 (링크를 바꾸면 결제 시트의 a#pay-go href 도 같이 바꿔야 미니앱에서 열립니다.) */
-var KAKAOPAY_LINK = 'https://qr.kakaopay.com/Ej78kZ324';
-var PAY_PRICE = '1,000';
-/* 전용 열람 링크(?unlock=...) → 열리는 상품. 입금을 확인한 뒤 오픈채팅으로 이 링크를 보낸다. */
-var UNLOCK_LINK_KINDS = { y27: ['y27'], match: ['match'], all: ['y27', 'match'] };
+/* ---------- 풀이 공통 ---------- */
+/* 모든 풀이는 무료로 열어 둡니다. 잠금·결제·전용 열람 링크는 없고,
+   화면 아래 aside.tip 의 복채(후원) 버튼만 HTML에 그대로 두었습니다. */
 var DRAFT_KEY = 'dalbit.draft.v1';
-var PAY_ITEMS = {
-  y27: {
-    label: '2027 정미년 상세 신년운세',
-    cta: '전체 풀이 열기',
-    blurb: '총운·재물운·연애운·직장/학업운 네 가지를 일간에 맞춰 자세히 풀어 드립니다.'
-  },
-  match: {
-    label: '둘이 보는 상세 궁합 리포트',
-    cta: '궁합 리포트 열기',
-    blurb: '두 사람의 케미 포인트 3가지와 조심할 점 1가지를 자세히 짚어 드립니다.'
-  }
-};
-var UNLOCK_KEY = { y27: 'dalbit.unlock.y27', match: 'dalbit.unlock.match' };
-var payCurrent = null, payReturnFocus = null;
 
-function payUnlocked(kind){
-  try { return localStorage.getItem(UNLOCK_KEY[kind]) === '1'; } catch (e){ return false; }
-}
-function paySetUnlocked(kind){
-  try { localStorage.setItem(UNLOCK_KEY[kind], '1'); } catch (e){}
-}
-
-/* 운세 한 칸 — 유료 잠금 안에서도 같은 모양으로 쓴다 */
+/* 운세 한 칸 */
 function tuneHTML(name, key, pct, text, opts){
   opts = opts || {};
   return '<div class="tune">'
     + '<div class="tune__h"><b>' + name + '</b>' + (opts.tag ? '<span class="tg">' + opts.tag + '</span>' : '')
     + '<span class="pct">' + pct + '</span></div>'
     + '<div class="bar" style="margin-bottom:9px"><div class="bar__f gold" data-w="' + pct + '" style="width:0"></div></div>'
-    + '<p' + (opts.clamp ? ' class="clamp2"' : '') + '>' + text + '</p></div>';
+    + '<p>' + text + '</p></div>';
 }
 
-function lockCardHTML(kind){
-  var p = PAY_ITEMS[kind];
-  if (!p) return '';
-  return '<div class="lockcard">'
-    + '<span class="lockcard__ico" aria-hidden="true">💛</span>'
-    + '<div class="lockcard__k">유료 풀이 · ' + PAY_PRICE + '원</div>'
-    + '<div class="lockcard__t">' + p.label + '</div>'
-    + '<p class="lockcard__d">' + p.blurb + '</p>'
-    + '<button type="button" class="btn btn--sm" data-pay="' + kind + '">💛 ' + PAY_PRICE + '원으로 ' + p.cta + '</button>'
-    + '<p class="lockcard__n">입금 후 오픈채팅으로 받은 전용 링크로 바로 열립니다 · <button type="button" class="ft__lnk" data-doc="terms">이용약관</button></p>'
-    + '</div>';
-}
-
-/* 2027 신년운세 카드 본문 — 잠기면 총운 첫 두 줄만 보이고 나머지는 블러 */
+/* 2027 신년운세 카드 본문 — 네 가지를 모두 그대로 보여 줍니다 */
 function y27BodyHTML(y27, sc){
-  if (payUnlocked('y27')){
-    return tuneHTML('총운', 'total', sc.total, y27.total, { tag: y27.tag })
-      + tuneHTML('재물운', 'money', sc.money, y27.money)
-      + tuneHTML('연애운', 'love', sc.love, y27.love)
-      + tuneHTML('직장·학업운', 'work', sc.work, y27.work);
-  }
-  return '<div class="paywall">'
-    + '<div class="paywall__teaser">' + tuneHTML('총운', 'total', sc.total, y27.total, { tag: y27.tag, clamp: true }) + '</div>'
-    + '<div class="paywall__veil" aria-hidden="true">'
+  return tuneHTML('총운', 'total', sc.total, y27.total, { tag: y27.tag })
     + tuneHTML('재물운', 'money', sc.money, y27.money)
     + tuneHTML('연애운', 'love', sc.love, y27.love)
-    + tuneHTML('직장·학업운', 'work', sc.work, y27.work)
-    + '</div>'
-    + '<div class="paywall__card">' + lockCardHTML('y27') + '</div>'
-    + '</div>';
-}
-
-/* 결제 시트 */
-function payOpen(kind){
-  var p = PAY_ITEMS[kind];
-  if (!p) return;
-  var root = $('#pay');
-  if (!root) return;
-  payCurrent = kind;
-  payReturnFocus = document.activeElement;
-  $('#pay-name').textContent = p.label;
-  var go = $('#pay-go');
-  var link = (KAKAOPAY_LINK || '').trim();
-  if (go){
-    if (link){ go.setAttribute('href', link); go.classList.remove('is-off'); }
-    else { go.setAttribute('href', ''); go.classList.add('is-off'); }
-  }
-  root.hidden = false;
-  document.body.classList.add('is-locked');
-  var panel = $('#pay-panel');
-  if (panel && panel.focus) setTimeout(function(){ try { panel.focus(); } catch (e) {} }, 60);
-}
-
-function payClose(){
-  var root = $('#pay');
-  if (!root || root.hidden) return;
-  root.hidden = true;
-  payCurrent = null;
-  document.body.classList.remove('is-locked');
-  var d = $('#doc');
-  if (d && !d.hidden) document.body.classList.add('is-locked');   /* 약관 시트가 뒤에 열려 있으면 그대로 잠근다 */
-  var back = payReturnFocus;
-  payReturnFocus = null;
-  if (back && back.focus){ try { back.focus(); } catch (e) {} }
-}
-
-/* 전용 열람 링크 — 입금 확인 후 오픈채팅으로 보내는 주소(?unlock=y27 · match · all).
-   화면을 열면 바로 잠금을 풀고, 주소창의 unlock 값은 지운다. */
-function unlockFromLink(){
-  var raw = '';
-  try { raw = (new URLSearchParams(location.search).get('unlock') || '').trim().toLowerCase(); } catch (e){ return false; }
-  if (!raw) return false;
-  var kinds = UNLOCK_LINK_KINDS[raw];
-  if (!kinds) return false;
-
-  kinds.forEach(function(k){ paySetUnlocked(k); });
-
-  /* 주소창이 지저분해 보이지 않게 unlock 파라미터만 정리한다 (다른 파라미터·#해시는 그대로) */
-  try {
-    var q = new URLSearchParams(location.search);
-    q.delete('unlock');
-    var qs = q.toString();
-    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash || ''));
-  } catch (e){}
-
-  /* 이 브라우저에 입력값이 남아 있으면 결과까지 바로 계산해 둔다 */
-  var saved = false;
-  try { saved = !!sessionStorage.getItem(DRAFT_KEY); } catch (e){}
-  var wantMatch = kinds.indexOf('match') >= 0;
-  var land = wantMatch && kinds.length === 1 ? 'match' : 'saju';
-  if (saved){
-    if (kinds.indexOf('y27') >= 0){ try { runSaju(true); } catch (e){} }
-    if (wantMatch){ try { runMatch(true); } catch (e){} }
-  }
-  setTab(land);
-  toast('전용 열람 링크로 상세 풀이가 열렸습니다 ✨');
-  if (saved){
-    var el = $('#r-' + land);
-    if (el) setTimeout(function(){ try { el.scrollIntoView({ behavior:'smooth', block:'start' }); } catch (e){} }, 240);
-  }
-  return true;
-}
-
-function initPay(){
-  document.addEventListener('click', function(e){
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var opener = t.closest('[data-pay]');
-    if (opener){ e.preventDefault(); payOpen(opener.getAttribute('data-pay')); return; }
-    if (t.closest('[data-pay-close]')){ e.preventDefault(); payClose(); return; }
-    if (t.closest('#pay-go')){
-      var link = (KAKAOPAY_LINK || '').trim();
-      if (!link){
-        e.preventDefault();
-        toast('카카오페이 송금 링크 연결 준비 중 · 문의 dkdlvhs1102@naver.com');
-      }
-    }
-  });
-  document.addEventListener('keydown', function(e){
-    var root = $('#pay');
-    if (!root || root.hidden) return;
-    if (e.key === 'Escape' || e.key === 'Esc'){
-      if (e._docClosed) return;   /* 먼저 열린 약관 시트가 이 Esc로 닫혔다 */
-      var d = $('#doc');
-      if (d && !d.hidden) return;
-      payClose();
-    }
-  });
+    + tuneHTML('직장·학업운', 'work', sc.work, y27.work);
 }
 
 /* ---------- 사주 결과 전체 ---------- */
@@ -2474,17 +2248,12 @@ function renderMatch(m, nameA, nameB){
     + '<div class="sec__h">조심할 점 <small>1</small></div>'
     + '<p style="margin:0;font-size:.86rem;line-height:1.78;color:var(--ink-2)">' + m.warn + '</p></div>';
 
-  var kekiPay = '<div class="paywall">'
-    + '<div class="paywall__veil" aria-hidden="true">' + keki + warn + '</div>'
-    + '<div class="paywall__card">' + lockCardHTML('match') + '</div>'
-    + '</div>';
-
   var line = '<div class="card card--tight" style="text-align:center">'
     + '<div class="sec__h" style="justify-content:center">한 줄 요약</div>'
     + '<div style="font-family:var(--serif);font-size:1.12rem;line-height:1.7;margin:2px 0 12px">' + m.line + '</div>'
     + '<button type="button" class="btn btn--sm btn--ghost" data-act="copy-match">요약 텍스트 열기</button></div>';
 
-  $('#r-match').innerHTML = head + scoreCard + (payUnlocked('match') ? keki + warn : kekiPay) + adInline() + line;
+  $('#r-match').innerHTML = head + scoreCard + keki + warn + adInline() + line;
 }
 
 function runMatch(noScroll){
@@ -2812,8 +2581,6 @@ function docClose(){
   if (!root || root.hidden) return;
   root.hidden = true;
   document.body.classList.remove('is-locked');
-  var p = $('#pay');
-  if (p && !p.hidden) document.body.classList.add('is-locked');   /* 결제 시트가 열려 있으면 그대로 잠근다 */
   var back = docReturnFocus;
   docReturnFocus = null;
   if (back && back.focus){ try { back.focus(); } catch (e) {} }
@@ -2831,7 +2598,6 @@ function initDocs(){
     var root = $('#doc');
     if (!root || root.hidden) return;
     if (e.key === 'Escape' || e.key === 'Esc'){
-      e._docClosed = true;   /* 결제 시트의 Esc 처리까지 같이 닫히지 않도록 표시 */
       docClose();
       return;
     }
@@ -2989,7 +2755,6 @@ function updateConv(){
 function mount(){
   initTabs();
   initDocs();
-  initPay();
   initBigText();
   try{
     var n0 = new Date();
@@ -3001,7 +2766,6 @@ function mount(){
   initDate('m2', { y:1996, m:8, d:21, hour:-1 });
   initDate('t', { y:1995, m:3, d:12 });
   bindDraft();
-  unlockFromLink();   /* ?unlock=... 전용 열람 링크로 들어왔으면 바로 잠금을 푼다 */
   $('#f-saju').addEventListener('submit', function(e){ e.preventDefault(); runSaju(); });
   $('#f-match').addEventListener('submit', function(e){ e.preventDefault(); runMatch(); });
   $('#f-today').addEventListener('submit', function(e){ e.preventDefault(); runToday(); });
